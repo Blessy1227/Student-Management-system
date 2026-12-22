@@ -1,0 +1,70 @@
+
+#include <stdio.h>
+#include <string.h>
+
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};
+
+int main() {
+    struct Student s[100];
+    int choice, count = 0, i, search;
+
+    while (1) {
+        printf("\n--- STUDENT MANAGEMENT ---\n");
+        printf("1. Add Student\n");
+        printf("2. Display Students\n");
+        printf("3. Search Student\n");
+        printf("4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            printf("Enter roll number: ");
+            scanf("%d", &s[count].roll);
+
+            printf("Enter name: ");
+            scanf(" %49[^\n]", s[count].name);
+
+            printf("Enter marks: ");
+            scanf("%f", &s[count].marks);
+
+            count++;
+            printf("Student added!\n");
+        }
+
+        else if (choice == 2) {
+            for (i = 0; i < count; i++) {
+                printf("\nRoll: %d", s[i].roll);
+                printf("\nName: %s", s[i].name);
+                printf("\nMarks: %.2f\n", s[i].marks);
+            }
+        }
+
+        else if (choice == 3) {
+            printf("Enter roll number: ");
+            scanf("%d", &search);
+
+            for (i = 0; i < count; i++) {
+                if (s[i].roll == search) {
+                    printf("Found: %s, %.2f\n",
+                           s[i].name, s[i].marks);
+                    break;
+                }
+            }
+
+            if (i == count)
+                printf("Student not found!\n");
+        }
+
+        else if (choice == 4) {
+            break;
+        }
+    }
+
+    return 0;
+}
+
+  
